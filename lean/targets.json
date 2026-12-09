@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-075637-4E04-CoulterDoLaplaceBeltrami",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $k$ and every partition $\\lambda\\vdash k$, let $\\mathbf p_\\lambda$ be the sum of the pair partitions of coset-type $\\lambda$. Put $S_k=\\mathcal J_1+\\cdots+\\mathcal J_k$, with the $b$-deformed Jucys–Murphy operators of Definition 5.1. Show that $S_k\\mathbf p_\\lambda$ has coefficients constant on coset-type and satisfies\n\n$$\\mathrm{ch}^{(b)}(S_k\\mathbf p_\\lambda)=D^{(b)}\\bigl(\\mathrm{ch}^{(b)}(\\mathbf p_\\lambda)\\bigr).$$\n\nEquivalently, there is one function $c$ from the partitions of $k$ to $\\mathbb C(b)$ such that both the coefficient identity and the polynomial identity below hold. Here $[q]$ takes the coefficient of the basis matching $q$.\n\n$$[q](S_k\\mathbf p_\\lambda)=c(\\operatorname{ct}(q))\\quad(q\\in\\mathcal P_k),\\qquad\\sum_{\\mu\\vdash k}\\frac{c(\\mu)}{A_\\mu}p_\\mu=D^{(b)}\\bigl(A_\\lambda^{-1}p_\\lambda\\bigr).$$",
+          "title": "Coulter–Do Conjecture 5.8 on the Laplace–Beltrami operator",
+          "value": "The identity identifies a sum of charge-weighted operators on pair partitions with the differential operator that defines Jack functions. It gives the action on the entire class-constant subspace in power-sum coordinates."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$ 和每个分拆 $\\lambda\\vdash k$，令 $\\mathbf p_\\lambda$ 为陪集型等于 $\\lambda$ 的所有配对分拆之和。令 $S_k=\\mathcal J_1+\\cdots+\\mathcal J_k$，其中 $\\mathcal J_i$ 是定义 5.1 的 $b$-变形 Jucys–Murphy 算子。证明 $S_k\\mathbf p_\\lambda$ 的系数只取决于陪集型，并满足下式。\n\n$$\\mathrm{ch}^{(b)}(S_k\\mathbf p_\\lambda)=D^{(b)}\\bigl(\\mathrm{ch}^{(b)}(\\mathbf p_\\lambda)\\bigr).$$\n\n等价地，存在一个从 $k$ 的所有分拆到 $\\mathbb C(b)$ 的函数 $c$，同时满足下面的系数等式和多项式等式。$[q]$ 表示取基向量 $q$ 的系数。\n\n$$[q](S_k\\mathbf p_\\lambda)=c(\\operatorname{ct}(q))\\quad(q\\in\\mathcal P_k),\\qquad\\sum_{\\mu\\vdash k}\\frac{c(\\mu)}{A_\\mu}p_\\mu=D^{(b)}\\bigl(A_\\lambda^{-1}p_\\lambda\\bigr).$$",
+          "title": "Coulter–Do 关于拉普拉斯–贝尔特拉米算子的猜想 5.8",
+          "value": "该恒等式把配对分拆上的电荷加权算子和与定义 Jack 函数的微分算子联系起来，并在幂和坐标中给出该算子和在整个类常值子空间上的作用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xavier Coulter",
+          "Norman Do"
+        ],
+        "locator": "Section 5.2, p. 37, Conjecture 5.8, following the characteristic map in equation (19).",
+        "path": "README.md",
+        "prior_credit": "Coulter and Do proposed the conjecture in 2025 and reported SageMath checks for 1 ≤ k ≤ 5. The TrureTuring contributors later proved the full identity in the cited Lean declaration by counting cuts and joins in the native matching action and using detailed balance for the normalized differential operator. Their proof also establishes uniqueness of the common coefficient function.",
+        "revision": "f91a7cc1330afd8fd9fe588cd08624bedde0ff6f",
+        "sha256": "7669e9d8249b1893ca0ca04e95fe6477f0295e497444b56d4a312b8acaac34ca"
+      },
+      "state": "preparing",
+      "target_digest": "9cda612362567fe11d23962af598a5874b7e94c2273c369da8b0610b087f0ed5"
+    }
+  }
 }
