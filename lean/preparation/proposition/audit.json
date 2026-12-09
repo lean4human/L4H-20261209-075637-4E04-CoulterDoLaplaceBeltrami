@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest allowed size is k = 1. Its sole partition is (1), and the operator sum on the matching side is J₁, the zero map.",
+      "clause": "positive_size_and_partition",
+      "conclusion": "For each admissible k and λ the target requires a coefficient function satisfying the matching equality and the normalized polynomial equality.",
+      "definitions": "Nat.Partition k represents a multiset of positive parts summing to k. RatFunc ℂ supplies the scalar field ℂ(b), with RatFunc.X representing b.",
+      "dependencies": "Mathlib Nat.Partition provides part positivity and the sum constraint. Mathlib RatFunc supplies the field and formal indeterminate.",
+      "hypotheses": "Definition 5.1 fixes k positive and the scalar indeterminate b. Conjecture 5.8 ranges over all partitions of that k.",
+      "nonvacuity": "Every positive k has a partition into k ones, with the identity pair partition realizing it by k doubled edges.",
+      "quantifiers": "The outer quantifier ranges over all natural k with 1 ≤ k. At each k, λ ranges over every Nat.Partition k and c may depend on both k and λ.",
+      "scope_and_credit": "This is the positive assertion by Xavier Coulter and Norman Do in §5.2 of arXiv:2506.04002v1, with the operator domain specified by Definition 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a matching edge equals its identity edge, the two colors form a doubled edge with two vertices. Its single identity edge gives part one.",
+      "clause": "matchings_and_coset_type",
+      "conclusion": "A component with 2r vertices contains exactly r identity edges, so edgeComponents produces precisely the half-cycle-length parts of cosetType.",
+      "definitions": "Matching is the subtype of involutive fixed-point-free partner maps. Connected follows either edge color. The induced partition of identity edges counts their numbers in each component.",
+      "dependencies": "The partner subtype and identity map provide the graph. Relation.ReflTransGen and Mathlib Finpartition.ofSetoid construct the components and their cardinalities.",
+      "hypotheses": "The two partner maps are fixed-point-free involutions. Their two-colored union has one edge of each color incident at every vertex.",
+      "nonvacuity": "The identity matching realizes type (1ᵏ). At k = 2 either matching joining the two identity pairs realizes the single part (2).",
+      "quantifiers": "Every basis matching on the 2k labels and every connected component of its union with the identity matching are included.",
+      "scope_and_credit": "The pair partitions, consecutive identity pairs and coset-type come from §2.1, pp. 7–8. The Lean representation uses labels shifted down by one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a transposition fixes the matching, it swaps endpoints of an edge of that matching. Their charges are opposite, so the corresponding coefficient is b.",
+      "clause": "output_charge_weight",
+      "conclusion": "weight returns one for equal charges and b for opposite charges in the output graph, which is the first matching supplied to ω in Definition 5.1.",
+      "definitions": "The walk starts with an identity edge and alternates colors. The scan of the first 2k visited vertices covers the entire component, and parity of the first visit to its maximum gives the charge.",
+      "dependencies": "List.range and the alternating walk implement the scan. The pinned DeformedJucysMurphyCharge.charge_maximum_characterization confirms the maximum-anchored rule.",
+      "hypotheses": "Every component is an even alternating cycle, including doubled edges. Its maximum is positive and traversing either edge changes sign.",
+      "nonvacuity": "For k = 2 a transposition from an earlier pair to the anchor 3 can move an identity vector to a matching joining the two identity pairs with weight one.",
+      "quantifiers": "For each actual output matching and each transposed pair of labels, the charge is computed at both endpoints in their respective components.",
+      "scope_and_credit": "Definition 4.1 and its well-definedness discussion on pp. 21–22 supply this rule. Definition 5.1 uses weights only for same-size transposition neighbors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "J₁ is zero because its transposition index is empty. For the other operators the anchor is the shifted label 2i−2 and the indices are strictly smaller.",
+      "clause": "weighted_transposition_sum",
+      "conclusion": "The term weight b q a c times the coefficient of the unique input s·q is exactly the coefficient contribution of the paper's linear rule at q.",
+      "definitions": "act conjugates the partner map by the label swap. A fixed output q receives input coefficient w(s·q) for swap s because s is its own inverse.",
+      "dependencies": "CoulterDo58.act, CoulterDo58.weight and finite linear-map sums implement the operators. The adjacent S definition sums J over Fin k with indices shifted up by one.",
+      "hypotheses": "The guard 0 < i ∧ i ≤ k contains all summands of S. Relabelling sends a matching to another matching of the same size.",
+      "nonvacuity": "With k = i = 2 there are two permitted swaps, so the class vector of the identity matching can produce nonzero coefficients on both matchings joining the two identity pairs.",
+      "quantifiers": "J runs over all a in {1,…,2i−2} and S sums precisely the i in {1,…,k}. The formula applies to each output matching independently.",
+      "scope_and_credit": "This is Definition 5.1 on p. 33. It uses the individual charge-weighted linear operators and their sum, with the paper's output-to-input weight orientation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For λ = (1ᵏ), the unique matching in the class is the identity. The class vector specializes to the eₖ used in Proposition 5.9.",
+      "clause": "class_vector_and_sum",
+      "conclusion": "indicator lam represents exactly the unscaled class vector in equation (18), and S applied to it is the matching vector on the left of 5.8.",
+      "definitions": "The function takes value one on each matching of coset-type λ and zero on the other matchings. On a finite carrier these functions are the coordinates of the matching vector space.",
+      "dependencies": "This construction uses cosetType, classical decidability and a finite sum of the previously specified linear maps J.",
+      "hypotheses": "Every λ is a positive-part partition of size k. The choices of classical decisions for membership in its class encode the same zero-or-one definition.",
+      "nonvacuity": "The pinned matching_realization theorem gives a matching of each λ. In particular the indicator of each partition has coefficient one somewhere.",
+      "quantifiers": "For each input partition λ, the indicator assigns a scalar to every matching. The sum S includes each of the k native operators once.",
+      "scope_and_credit": "Equation (18) on p. 36 defines the class vectors and ZVₖ. The target uses the basis by coset-type in the assertion of Conjecture 5.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Absent part sizes have multiplicity zero and contribute the unit factor, so restricting the product to the exponent support retains all factors.",
+      "clause": "characteristic_normalization",
+      "conclusion": "A basis class vector is mapped to pμ divided by Aμ. Consequently linear extension sends a class function c to the sum of c(μ)/Aμ times pμ.",
+      "definitions": "partitionExponent uses variable index r−1 for each positive part r and stores its multiplicity. zPartition multiplies r to that multiplicity times its factorial, then normalization adds the factor (1+b) to the number of parts.",
+      "dependencies": "The field is RatFunc ℂ. Nat.Partition, Multiset.toFinsupp and MvPolynomial.monomial supply the part multiplicities and shifted power-sum basis.",
+      "hypotheses": "Parts are positive so the shift r ↦ r−1 is injective on parts. The multiplicity product is a positive integer and 1+b is nonzero in ℂ(b).",
+      "nonvacuity": "For μ = (1,1), the one part size has multiplicity two, giving zμ = 2 and Aμ = 2(1+b)². The resulting normalized monomial is nonzero.",
+      "quantifiers": "The characteristic-map coefficient applies to every partition μ of the given k, including the input λ when its coefficient is one.",
+      "scope_and_credit": "Equation (7) on p. 12 supplies the zμ factors and equation (19) on p. 37 supplies their exact use in the characteristic map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices occur in both ordered sums. The derivative weights for p₁ make its diagonal term vanish, and constants are killed by the empty or zero derivative sums.",
+      "clause": "laplace_beltrami_operator",
+      "conclusion": "The restriction to Finset.range N is exact on each monomial. Linearly recombining the finitely many monomials gives Definition 2.14 on the full infinite-variable algebra.",
+      "definitions": "Variable i means p_(i+1). The first sum uses a pair of actual derivatives, the second the derivative at i+j+1, and the third a single derivative. Their factors are 1+b, one and b with the common half factor.",
+      "dependencies": "MvPolynomial.pderiv supplies the ordinary partial derivative, and Finsupp.weight and Finsupp.lsum extend the bounded linear actions over polynomial coefficients.",
+      "hypotheses": "On a monomial of positive weighted degree N, any derivative index above N annihilates it. If an ordered cut pair is outside the bound its combined derivative index is above N as well.",
+      "nonvacuity": "For example the join term sends p₁² to (1+b)p₂, and the cut and diagonal terms send p₂ to p₁² + b p₂.",
+      "quantifiers": "The paper sums over all positive derivative indices with both double sums ordered. The target implements their action for every finitely supported polynomial.",
+      "scope_and_credit": "Definition 2.14 on p. 12 supplies all three terms. The weighted support argument justifies representing its literal infinite sums by finite calculations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the matching output is zero and D(b) kills the normalized p₁. At k ≥ 2 Proposition 5.9 equation (20) covers the λ = (1ᵏ) matching output when r = 1.",
+      "clause": "common_coefficients_and_intertwining",
+      "conclusion": "The map applied after S equals D(b) applied after the map. Both equalities use the same function c and together state the positive conjecture.",
+      "definitions": "The function p ↦ c(cosetType p) describes precisely a class-constant vector. The sum of c(μ)/Aμ times pμ applies the characteristic map to this actual output.",
+      "dependencies": "The frozen target has only Mathlib dependencies. The pinned TrureTuring theorem conjecture58 proves the same two equations with a unique common coefficient.",
+      "hypotheses": "The input lies in ZVₖ by construction. Output membership follows from the first equality in the target, meeting the domain requirement of equation (19).",
+      "nonvacuity": "For k = 2 and λ = (1,1), the native output has coefficient one on each matching of type (2), and the normalized polynomial output is p₂ divided by 2(1+b).",
+      "quantifiers": "One c is existentially chosen after k and λ. The function equality compares its values to the native output at every matching, and the finite polynomial sum covers all partitions μ of k.",
+      "scope_and_credit": "Conjecture 5.8 on p. 37 is the source of both obligations via equation (19). The paper reports SageMath checks through k = 5. The full positive Lean proof is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "82965014e3a7c740d33d192c458d9ae01fb5e3ec6434245edb3b0878c74cf61a",
+  "repository": "lean4human/L4H-20261209-075637-4E04-CoulterDoLaplaceBeltrami",
+  "reviewer_operation": "site-review-1nN6muhiipRKoIstRK8eURSESrUfJdQZS9ZeeCpJ5Yk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 5.8 on p. 37 and its earlier summary on p. 6 fix the whole requested intertwining law. Equation (19) has exactly ZVₖ as its domain, so the matching equality makes the implicit output membership explicit. Equations (18), (19) and (7) supply the class basis and characteristic normalization, Definition 2.14 supplies all three differential terms, and §2.1 with Definitions 4.1 and 5.1 supplies the matching and charge-weighted operators. The eight clauses cover all of these definitions, the positive size and partition quantifiers, and the two linked equalities with the same function c.",
+  "source_digest": "7669e9d8249b1893ca0ca04e95fe6477f0295e497444b56d4a312b8acaac34ca",
+  "target_id": "proposition"
+}
