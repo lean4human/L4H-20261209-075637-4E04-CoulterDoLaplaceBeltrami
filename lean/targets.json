@@ -24,6 +24,30 @@
           "value": "该恒等式把配对分拆上的电荷加权算子和与定义 Jack 函数的微分算子联系起来，并在幂和坐标中给出该算子和在整个类常值子空间上的作用。"
         }
       },
+      "review": {
+        "boundary_cases": "A doubled matching edge contributes part one. At k = 1 the operator J₁ and the image of the normalized p₁ are zero. The general identity class agrees with the paper's r = 1 specialization of equation (20).",
+        "correspondence": {
+          "conclusion": "The sum of the operators preserves coset-type constancy at each class vector and intertwines under the characteristic map with the original Laplace–Beltrami operator.",
+          "correspondence": "The target identifies the output class coefficients by pointwise evaluation at each actual matching and then applies the characteristic map by summing the same coefficients against the normalized power sums.",
+          "definitions": "Use the two-colored matching graph of §2.1, the charge rule of Definition 4.1, the linear operators of Definition 5.1, the class vectors of (18), the normalizations of (7) and (19), and the differential operator of Definition 2.14.",
+          "hypotheses": "The size k is positive, λ is any partition of k, and the coefficient field is ℂ(b) with the parameter b an indeterminate.",
+          "reviewer": "site-review-1nN6muhiipRKoIstRK8eURSESrUfJdQZS9ZeeCpJ5Yk",
+          "scope": "The full positive assertion of 5.8 is registered. Equation (19) explains the class-constancy obligation. The commutation, tableau and other symmetric-function conjectures have their own assertions.",
+          "source_statement": "Xavier Coulter and Norman Do, arXiv:2506.04002v1, §5.2, p. 37, Conjecture 5.8 following (19), also the final bullet of Conjecture D on p. 6."
+        },
+        "dependencies": "The frozen file uses Mathlib for matching components, partitions, rational functions and polynomial derivatives. The separate proof cites the fixed upstream theorem DeformedJucysMurphyOccurrence.conjecture58.",
+        "domains": "The matching basis lies on Fin (2*k), shifted from the paper by one. The polynomial ring contains all positive power sums with their natural weight. The equality is checked in the full ring and both sides have weight k.",
+        "evidence": {
+          "audit_sha256": "a5a29d8dd1cd083ee55f5a5e1db9ff1de3b18fcd1f4ba5f8d484de579ef55644",
+          "owner_pull_request": 1,
+          "proposal_sha256": "82965014e3a7c740d33d192c458d9ae01fb5e3ec6434245edb3b0878c74cf61a"
+        },
+        "nonvacuity": "Every partition is realized by a matching. At k = 2 the operators send the identity matching to the sum of the two matchings joining the identity pairs, and its image under (19) has nonzero p₂ coefficient.",
+        "preparer": "site-publication-f91a7cc1330afd8fd9fe588cd08624bedde0ff6f",
+        "reviewer": "site-review-1nN6muhiipRKoIstRK8eURSESrUfJdQZS9ZeeCpJ5Yk",
+        "source_sha256": "7669e9d8249b1893ca0ca04e95fe6477f0295e497444b56d4a312b8acaac34ca",
+        "target_digest": "9cda612362567fe11d23962af598a5874b7e94c2273c369da8b0610b087f0ed5"
+      },
       "source": {
         "authors": [
           "Xavier Coulter",
@@ -35,7 +59,7 @@
         "revision": "f91a7cc1330afd8fd9fe588cd08624bedde0ff6f",
         "sha256": "7669e9d8249b1893ca0ca04e95fe6477f0295e497444b56d4a312b8acaac34ca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9cda612362567fe11d23962af598a5874b7e94c2273c369da8b0610b087f0ed5"
     }
   }
